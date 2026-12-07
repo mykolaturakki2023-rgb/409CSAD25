@@ -1,0 +1,26 @@
+# Build output
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Testing/
+
+# IDE and caches
+.vs/
+.idea/
+.cache/
+*.log
+
+# Secrets and tokens (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+secrets/
+
+# Local run results
+ci-local*.txt
