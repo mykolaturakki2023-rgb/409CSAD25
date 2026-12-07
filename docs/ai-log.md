@@ -123,15 +123,69 @@ CHECK FAILED (2 failed)
 Створено `docs/usage.md` (точні команди), `docs/architecture.md` (схема, дані між етапами,
 обробка помилок, відповідність файлів методичці) і цей журнал.
 
-## Етапи 6–7. Коміти, PR і GitHub Actions
+## Етап 6. Коміти
 
-_Буде доповнено після комітів, push і запуску GitHub Actions: посилання на PR `lab1/finish`
-і на запуски для ubuntu / windows / macos._
+План комітів AI запропонував окремо, і студент його підтвердив:
+
+| Гілка | Коміт |
+|-------|-------|
+| `develop` | `docs: rewrite README in UTF-8 with student info and agent usage` |
+| `develop` | `agent: add build-engineer manifest` |
+| `develop` | `agent: add skills project-scaffold, build-and-test, github-actions` |
+| `develop` | `agent: add commands, init orchestrator and check script` |
+| `feature/lab1-agent` | `project: add C++ Hello World, CMake build, BasicAddition test and ci scripts` |
+| `feature/lab1-agent` | `ci: add GitHub Actions workflow for ubuntu, windows and macos` |
+| `feature/lab1-agent` | `docs: add architecture, usage and AI interaction log` |
+
+`ci.sh` і `.github/scripts/check.sh` збережено з режимом `100755` і LF.
+
+## Демонстрація: `/init` у GitHub Copilot Chat
+
+Студент запустив агента build-engineer і команду `/init` у Copilot Chat на гілці
+`demo/init`, створеній від `develop`. Після запуску AI порівняв згенеровані Copilot файли з
+гілкою `feature/lab1-agent`:
+
+| Файл | Результат |
+|------|-----------|
+| `.gitignore`, `CMakeLists.txt`, `ci.sh`, `ci.bat` | ідентичні |
+| `src/main.cpp`, `src/calc.h`, `src/calc.cpp` | ідентичні |
+| `tests/test_calc.cpp`, `.github/workflows/ci.yml` | ідентичні |
+
+Отже, агент на `develop` відтворює результат гілки `feature`, як вимагає методичка.
+
+### Помилка 5. Колізія назви `/init` з вбудованою командою Copilot
+
+- Крім файлів проєкту, з'явився `.github/copilot-instructions.md`. Наш агент його не
+  створює. Цей файл генерує **вбудована** команда Copilot Chat `/init` («згенерувати
+  інструкції для робочого простору»), і її назва збігається з нашим оркестратором.
+- Згенерований файл описує репозиторій у стані `develop` (до створення проєкту), тож вбудована
+  команда спрацювала до або разом із нашим `/init`.
+- **Рішення:** файл не комітимо, бо він не належить до результату агента. Щоб у Copilot завжди
+  викликався саме оркестратор, треба вибрати агента build-engineer і вибрати `/init` із
+  позначкою prompt file у підказці. Можливе покращення на майбутнє: перейменувати оркестратор
+  на `/init-project`.
+
+## Етап 7. Push, pull request і GitHub Actions
+
+- Гілки `develop` і `feature/lab1-agent` запушено в `origin` після підтвердження студента.
+- Перша спроба створити PR у браузері дала `Validation failed: must be a collaborator`: у
+  браузері був відкритий інший GitHub-акаунт, не власник репозиторію. Після входу під
+  власником PR створено.
+- Pull request: <https://github.com/mykolaturakki2023-rgb/409CSAD25/pull/1>
+  (`feature/lab1-agent` → `develop`, назва `lab1/finish`).
+- GitHub Actions, workflow **CI**, подія `pull_request`, коміт `fc24bc0`:
+  <https://github.com/mykolaturakki2023-rgb/409CSAD25/actions/runs/47939220663>
+
+| Job | Результат | Artifact |
+|-----|-----------|----------|
+| `build-and-test (ubuntu-latest)` | ✅ success | `hello-ubuntu-latest` |
+| `build-and-test (windows-latest)` | ✅ success | `hello-windows-latest` |
+| `build-and-test (macos-latest)` | ✅ success | `hello-macos-latest` |
 
 ## Висновки щодо роботи з AI
 
 - AI не вгадував відсутні вхідні дані (номер варіанту), а запитував.
-- Кожну зміну перевіряли реальним запуском. Дві з чотирьох помилок проявились лише в
+- Кожну зміну перевіряли реальним запуском. Дві з п'яти помилок проявились лише в
   конкретному середовищі (exFAT, `NoDefaultCurrentDirectoryInExePath`), тож без запуску їх
   не було б видно.
 - Небезпечні дії (push, PR, видалення, переписування історії) виконувались лише з
