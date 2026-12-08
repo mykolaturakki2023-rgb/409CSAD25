@@ -43,6 +43,9 @@ output_files/
 syn/db/
 syn/incremental_db/
 syn/output_files/
+# Проєкт генерується скриптом syn/uart_project.tcl
+syn/*.qpf
+syn/*.qsf
 *.qws
 *.rpt
 *.summary
