@@ -1,0 +1,60 @@
+# Build output
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Testing/
+
+# IDE and caches
+.vs/
+.idea/
+.cache/
+*.log
+
+# Secrets and tokens (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+secrets/
+
+# Local run results
+ci-local*.txt
+
+# GHDL simulation artifacts
+*.cf
+*.o
+*.lst
+sim/work/
+sim/uart_tb
+sim/uart_tb.exe
+*.ghw
+*.vcd
+*.fst
+
+# Quartus Prime build artifacts
+db/
+incremental_db/
+output_files/
+syn/db/
+syn/incremental_db/
+syn/output_files/
+# Проєкт генерується скриптом syn/uart_project.tcl
+syn/*.qpf
+syn/*.qsf
+*.qws
+*.rpt
+*.summary
+*.smsg
+*.done
+*.jdi
+*.sld
+*.pin
+*.qarlog
+*.bak
+greybox_tmp/
+simulation/
