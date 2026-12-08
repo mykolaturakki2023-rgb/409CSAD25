@@ -1,0 +1,52 @@
+[*]
+[*] UART 8N1, lab III, variant 25. Open: gtkwave sim/uart.ghw sim/uart.gtkw
+[*]
+[timestart] 0
+[size] 1600 900
+[pos] -1 -1
+*-34.999928 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 197
+[signals_width] 260
+[sst_expanded] 1
+[sst_vpaned_height] 153
+@200
+-Clock / Reset
+@28
+top.tb_uart.clk
+top.tb_uart.rst
+@200
+-Transmitter (uart_tx)
+@28
+top.tb_uart.tx_start
+@22
+#{top.tb_uart.tx_data[7:0]} top.tb_uart.tx_data[7] top.tb_uart.tx_data[6] top.tb_uart.tx_data[5] top.tb_uart.tx_data[4] top.tb_uart.tx_data[3] top.tb_uart.tx_data[2] top.tb_uart.tx_data[1] top.tb_uart.tx_data[0]
+@28
+top.tb_uart.dut.u_tx.state
+top.tb_uart.tx
+top.tb_uart.tx_busy
+top.tb_uart.tx_done
+@24
+top.tb_uart.dut.u_tx.bit_idx
+@200
+-Receiver (uart_rx)
+@28
+top.tb_uart.rx
+top.tb_uart.dut.u_rx.rx_sync
+top.tb_uart.dut.u_rx.state
+@24
+top.tb_uart.dut.u_rx.bit_idx
+@22
+#{top.tb_uart.rx_data[7:0]} top.tb_uart.rx_data[7] top.tb_uart.rx_data[6] top.tb_uart.rx_data[5] top.tb_uart.rx_data[4] top.tb_uart.rx_data[3] top.tb_uart.rx_data[2] top.tb_uart.rx_data[1] top.tb_uart.rx_data[0]
+@28
+top.tb_uart.rx_valid
+top.tb_uart.rx_frame_error
+@200
+-Testbench
+@28
+top.tb_uart.loopback_en
+top.tb_uart.ext_rx
+@24
+top.tb_uart.rx_count
+top.tb_uart.ferr_count
+[pattern_trace] 1
+[pattern_trace] 0
